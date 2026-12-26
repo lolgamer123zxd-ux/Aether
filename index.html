@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aether — A lightweight, powerful, and private browser.</title>
+  <meta name="description" content="A lightweight, powerful, and private browser. A native Win32/Direct2D browser shell written in Rust for Windows 10 & 11 x64.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101116">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101116'/%3E%3Cpath d='M16 6L7.5 25h3.2l2.1-5h6.4l2.1 5h3.2L16 6zm-2 11.4L16 12.2l2 5.2h-4z' fill='%23B8A0F4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Aether home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5.5" fill="#14151B" stroke="#232530" stroke-width="1.5"/>
+          <path d="M12 5.2L6.2 18.4H8.6L10.1 14.9H13.9L15.4 18.4H17.8L12 5.2ZM10.9 12.9L12 10.1L13.1 12.9H10.9Z" fill="#B8A0F4"/>
+          <circle cx="17.2" cy="7.2" r="1.15" fill="#D4956A"/>
+        </svg>
+        <span class="brand-name">Aether</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#compare">Compare</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/lolgamer123zxd-ux/Aether/releases/latest/download/Aether_Windows_x64_Public_Release.zip" download>
+        Download for Windows
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            WINDOWS 10 &amp; 11 · X64 · NATIVE RUST + DIRECT2D
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            A lightweight, powerful, and private browser.
+          </h1>
+
+          <p class="hero-lead">
+            A native Win32/Direct2D browser shell written in Rust that only starts WebView2 when you actually load a website—with real tab hibernation, offline Vault reading, isolated profiles, and full Windows default-browser support.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/lolgamer123zxd-ux/Aether/releases/latest/download/Aether_Windows_x64_Public_Release.zip" download>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M2.75 13.25H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download Portable ZIP (4.4 MB)</span>
+            </a>
+            <a class="btn btn-ghost" href="#download">Verify SHA-256</a>
+          </div>
+
+          <div class="hash-strip" aria-label="Release archive SHA-256 checksum">
+            <span class="hash-label">SHA-256</span>
+            <code class="hash-value" id="hero-sha256">157DB94C0B96E1CD2ED180F1182AAFEB98694422779629526C1DC3A8F9D27139</code>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-target="hero-sha256"
+              aria-label="Copy SHA-256 checksum"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="screenshot-frame">
+            <img
+              src="assets/aether-home.png"
+              alt="Aether clean native Home screen showing minimalist search bar, shortcuts, and static Observatory artwork"
+              width="1280"
+              height="720"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="frame-caption">
+            <span class="caption-dot" aria-hidden="true"></span>
+            Clean Native Home — 0 WebView2 processes, 21.2 MiB Private Commit
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section benchmarks-section" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">MEASURED WINDOWS BENCHMARKS</p>
+          <h2 id="benchmarks-title" class="section-title">Measured on Windows 11, not estimated.</h2>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <p class="metric-value">0</p>
+            <h3 class="metric-label">WebView2 processes</h3>
+            <p class="metric-detail">On Clean Native Home and inside the Offline Vault 2.0 Reader.</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="metric-value">21.2 <span class="metric-unit">MiB</span></p>
+            <h3 class="metric-label">Median Private Commit</h3>
+            <p class="metric-detail">On Clean Home, with <code>140.6 ms</code> median cold startup across 3 trials.</p>
+          </article>
+
+          <article class="metric-card metric-card-highlight">
+            <p class="metric-value">-50.3<span class="metric-unit">%</span></p>
+            <h3 class="metric-label">OS Private Commit</h3>
+            <p class="metric-detail"><code>389.5 → 193.4 MiB</code>, <code>11 → 6</code> WebView2 processes, and <code>-148.6 MiB</code> Private Working Set in AME after hibernating 5 of 6 live scripted tabs.</p>
+          </article>
+
+          <article class="metric-card">
+            <p class="metric-value">0.6<span class="metric-unit">%</span></p>
+            <h3 class="metric-label">Settled CPU</h3>
+            <p class="metric-detail">Measured after background tab hibernation completes and memory settles.</p>
+          </article>
+        </div>
+
+        <p class="methodology-note">
+          <span class="methodology-tag">METHODOLOGY</span>
+          Measured on Windows 11 x64 (Ryzen 5 5600, 16 GB RAM) using disposable <code>AETHER_DATA_ROOT</code> profiles and local loopback workloads.
+        </p>
+      </div>
+    </section>
+
+    <section class="section showcase-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">ARCHITECTURE &amp; INTERFACE</p>
+          <h2 id="architecture-title" class="section-title">Native shell first. Web engine on demand.</h2>
+          <p class="section-subtitle">
+            Inspect four core surfaces captured directly from Aether running on Windows 11.
+          </p>
+        </div>
+
+        <div class="showcase-shell" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Aether feature screenshots">
+            <button
+              type="button"
+              role="tab"
+              id="tab-home"
+              class="tab-trigger"
+              aria-selected="true"
+              aria-controls="panel-home"
+              tabindex="0"
+            >
+              <span class="tab-index">01</span>
+              <span class="tab-meta">
+                <span class="tab-name">Editorial Home</span>
+                <span class="tab-hint">0 WebView2 on startup</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-ame"
+              class="tab-trigger"
+              aria-selected="false"
+              aria-controls="panel-ame"
+              tabindex="-1"
+            >
+              <span class="tab-index">02</span>
+              <span class="tab-meta">
+                <span class="tab-name">Aether Memory Engine</span>
+                <span class="tab-hint">Real controller teardown</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-vault"
+              class="tab-trigger"
+              aria-selected="false"
+              aria-controls="panel-vault"
+              tabindex="-1"
+            >
+              <span class="tab-index">03</span>
+              <span class="tab-meta">
+                <span class="tab-name">Offline Vault 2.0</span>
+                <span class="tab-hint">DirectWrite reader &amp; FTS5</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-default"
+              class="tab-trigger"
+              aria-selected="false"
+              aria-controls="panel-default"
+              tabindex="-1"
+            >
+              <span class="tab-index">04</span>
+              <span class="tab-meta">
+                <span class="tab-name">Windows Default Browser</span>
+                <span class="tab-hint">Zero-admin HKCU &amp; IPC</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="tabpanels">
+            <div
+              role="tabpanel"
+              id="panel-home"
+              class="tabpanel"
+              aria-labelledby="tab-home"
+              tabindex="0"
+            >
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Editorial Home</h3>
+                  <p class="panel-copy">
+                    Instant Google and URL search, zero WebView2 processes on startup, and original static Observatory artwork rendered directly via Direct2D.
+                  </p>
+                </div>
+                <span class="panel-badge">21.2 MiB Private Commit</span>
+              </div>
+              <div class="screenshot-frame">
+                <img
+                  src="assets/aether-home.png"
+                  alt="Aether Editorial Home screen with search input, shortcuts, and static Observatory illustration"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div
+              role="tabpanel"
+              id="panel-ame"
+              class="tabpanel"
+              aria-labelledby="tab-ame"
+              tabindex="0"
+              hidden
+            >
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Aether Memory Engine</h3>
+                  <p class="panel-copy">
+                    Task-Manager-accurate Private Working Set telemetry, real WebView2 COM controller teardown, audio/download/form protection, and scroll-position continuity when tabs wake.
+                  </p>
+                </div>
+                <span class="panel-badge">-148.6 MiB Saved in AME</span>
+              </div>
+              <div class="screenshot-frame">
+                <img
+                  src="assets/aether-performance.png"
+                  alt="Aether Memory Engine Performance dashboard showing Working Set, Native Host, WebView2 processes, and asleep tabs"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div
+              role="tabpanel"
+              id="panel-vault"
+              class="tabpanel"
+              aria-labelledby="tab-vault"
+              tabindex="0"
+              hidden
+            >
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Offline Vault 2.0</h3>
+                  <p class="panel-copy">
+                    Zero-WebView DirectWrite reader with a focused <code>&lt;= 640 DIP</code> serif column, structured content blocks, SQLite FTS5 full-text search, <code>A-</code>/<code>A+</code> sizing, Copy, and Markdown export.
+                  </p>
+                </div>
+                <span class="panel-badge">0 Scripts · Offline Snapshot</span>
+              </div>
+              <div class="screenshot-frame">
+                <img
+                  src="assets/aether-vault-reader.png"
+                  alt="Aether Offline Vault 2.0 DirectWrite reader displaying a serif article in a focused single column"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div
+              role="tabpanel"
+              id="panel-default"
+              class="tabpanel"
+              aria-labelledby="tab-default"
+              tabindex="0"
+              hidden
+            >
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Windows Default Browser</h3>
+                  <p class="panel-copy">
+                    Zero-admin HKCU registration for <code>http</code>, <code>https</code>, <code>.html</code>, <code>.htm</code>, <code>.svg</code>, and <code>.pdf</code>, backed by single-instance <code>WM_COPYDATA</code> link handoff.
+                  </p>
+                </div>
+                <span class="panel-badge">Per-User HKCU · No UAC</span>
+              </div>
+              <div class="screenshot-frame">
+                <img
+                  src="assets/aether-settings-default.png"
+                  alt="Aether Settings General view showing Default Browser and .html Support registration controls"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">ARCHITECTURAL COMPARISON</p>
+          <h2 id="compare-title" class="section-title">Aether vs. Default Chromium Browsers</h2>
+          <p class="section-subtitle">
+            Where a native Rust/Win32 shell changes baseline memory, hibernation honesty, and local privacy boundaries.
+          </p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Comparison between Aether and default Chromium browsers" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="col-aether">Aether</th>
+                <th scope="col">Default Chromium Browsers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Browser UI Engine</th>
+                <td class="col-aether">Native Rust / Win32 / Direct2D</td>
+                <td>Embedded HTML / Blink UI</td>
+              </tr>
+              <tr>
+                <th scope="row">Home / Reading RAM</th>
+                <td class="col-aether"><code>21.2 MiB</code> / <code>0</code> WebView2</td>
+                <td><code>180–350+ MiB</code> multi-process baseline</td>
+              </tr>
+              <tr>
+                <th scope="row">Background Tab Hibernation</th>
+                <td class="col-aether">Real COM controller teardown + scroll continuity + Private WS telemetry</td>
+                <td>Opaque discard heuristics</td>
+              </tr>
+              <tr>
+                <th scope="row">Offline Reading</th>
+                <td class="col-aether">Native plain-data Vault 2.0 + FTS5 + <code>.md</code> export, zero scripts</td>
+                <td>HTML reading list</td>
+              </tr>
+              <tr>
+                <th scope="row">Profile &amp; Private Isolation</th>
+                <td class="col-aether">Separate WebView2 User Data Folders + Ghost ephemeral sessions + crash sweep</td>
+                <td>Shared profile directories &amp; process pools</td>
+              </tr>
+              <tr>
+                <th scope="row">Networking &amp; Filtering</th>
+                <td class="col-aether">Built-in <code>$third-party</code> / <code>@@||</code> AdBlock + Named SOCKS5/HTTP Proxy Presets + Bypass List</td>
+                <td>Extension-dependent filtering &amp; system proxy</td>
+              </tr>
+              <tr>
+                <th scope="row">Telemetry &amp; Accounts</th>
+                <td class="col-aether">Zero telemetry, no forced cloud account, optional Chrome read-only import</td>
+                <td>Background telemetry &amp; cloud sync prompts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">INSTALL &amp; VERIFY</p>
+          <h2 id="download-title" class="section-title">Portable ZIP. Zero-admin install. Full verification.</h2>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <div class="install-card-head">
+              <span class="release-pill">v4.9.0+ Public Release</span>
+              <span class="platform-meta">Windows 10 &amp; 11 · x64</span>
+            </div>
+
+            <h3 class="install-card-title">Download Aether Portable</h3>
+            <p class="install-card-copy">
+              Extract anywhere and launch <code>aether.exe</code> directly, or run the included per-user installer script for Start Menu shortcuts and default-browser registration.
+            </p>
+
+            <div class="install-actions">
+              <a class="btn btn-primary" href="https://github.com/lolgamer123zxd-ux/Aether/releases/latest/download/Aether_Windows_x64_Public_Release.zip" download>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.25V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M2.75 13.25H13.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download Portable ZIP (4.4 MB)</span>
+              </a>
+            </div>
+
+            <div class="installer-note">
+              <p class="installer-note-title">Per-User Installer (No Admin / UAC Required)</p>
+              <p class="installer-note-copy">
+                Run <code>.\Install-Aether.ps1</code> inside the extracted folder to install under your local user profile and register HKCU protocol/file handlers without Administrator privileges.
+              </p>
+            </div>
+          </div>
+
+          <div class="install-card">
+            <div class="install-card-head">
+              <span class="verify-label">POWERSHELL SHA-256 VERIFICATION</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="ps-verify-cmd"
+                aria-label="Copy PowerShell verification command"
+              >
+                Copy command
+              </button>
+            </div>
+
+            <h3 class="install-card-title">Verify Archive Integrity</h3>
+            <p class="install-card-copy">
+              Confirm the downloaded ZIP matches the published SHA-256 digest before extracting. Output must return <code>True</code>.
+            </p>
+
+            <pre class="code-block"><code id="ps-verify-cmd">(Get-FileHash .\Aether_Windows_x64_Public_Release.zip -Algorithm SHA256).Hash -eq '157DB94C0B96E1CD2ED180F1182AAFEB98694422779629526C1DC3A8F9D27139'</code></pre>
+
+            <div class="digest-row">
+              <span class="digest-label">Expected SHA-256</span>
+              <code class="digest-value">157DB94C0B96E1CD2ED180F1182AAFEB98694422779629526C1DC3A8F9D27139</code>
+            </div>
+          </div>
+        </div>
+
+        <aside class="transparency-box" aria-label="Architecture transparency note">
+          <p class="transparency-label">ARCHITECTURE TRANSPARENCY</p>
+          <p class="transparency-copy">
+            WebView2 renders live web pages; Aether owns the native Rust/Win32/Direct2D shell, privacy boundaries, profile isolation, memory lifecycle, AdBlock/proxy controls, and local storage. This keeps modern web compatibility and Chromium security updates intact without paying a multi-process browser UI tax when you are on Home, reading offline in Vault 2.0, or hibernating background tabs.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Aether</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-slogan">A lightweight, powerful, and private browser.</span>
+      </div>
+
+      <div class="footer-meta">
+        <span>v4.9.0+ Public Release</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>Windows 10/11 x64 · Requires Microsoft Edge WebView2 Runtime</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sr-only" role="status" aria-live="polite" id="copy-status"></div>
+</body>
+</html>
